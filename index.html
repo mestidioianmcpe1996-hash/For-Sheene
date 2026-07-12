@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envelope Letter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== ENVELOPE ===== -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" id="envelope">
+            <div class="shine"></div>
+            <div class="inner-shadow"></div>
+            <div class="seal">❤️</div>
+        </div>
+        <span class="envelope-label">Click to open</span>
+    </div>
+
+    <!-- ===== LETTER MODAL ===== -->
+    <div class="letter-modal" id="letterModal">
+        <div class="letter-card">
+            <button class="close-btn" id="closeLetterBtn">✕</button>
+
+            <div class="letter-content">
+                <div class="date">June 12, 2026</div>
+
+                <div class="greeting">Dearest Sheene,</div>
+                <div class="greeting-sub">A little note just for you</div>
+
+                <div class="body">
+                    <p>Hiii sheene, I am writing to express my extreme gratitude and love for you. Bal an ko nga dugay mo nagd ni gusto nga sendan taka mga muni2 na design2 or what kag dugay naman ko dason wala man kahatag sang letter simo</p>
+                    <p>First of all, sorry gid sheene sa tanan2 ko na gin ubra, hambal, kag gin pabatyag simo. Kis a mag pangakig ko bi muna bal an mo naman nga daw di ko ka control pro gina try ko man pirme gid bebe. Pro please know that I really love you and hindi ko gid kaya na wala ka bebe.</p>
+                    <p>Gusto ko lang mabal an mo nga thankful gid ko sa tanan2 mo nga gin ubra, hatag, support, kag pagpalangga mo sakon bebe. I will always cherish everything and I promise mabawi man ko sa tanan mo na effort kag bulig mo sakon subong, someday.</p>
+                    <p>I love you sheene from the bottom of my heart. I miss youu sheene, see you soonest mwa</p>
+                    <p>I LOVE YOUU <33</p>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="signature">
+                    <div class="name">Your Gabs,</div>
+                    <div class="title">With all my love</div>
+                </div>
+
+                <div class="flower">✦ ✿ ✦ ✿ ✦</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const envelope = document.getElementById('envelope');
+            const modal = document.getElementById('letterModal');
+            const closeBtn = document.getElementById('closeLetterBtn');
+
+            // --- Open envelope & show modal ---
+            function openLetter() {
+                envelope.classList.add('open');
+                // Wait for the flip animation to finish, then show modal
+                setTimeout(() => {
+                    modal.classList.add('visible');
+                    document.body.style.overflow = 'hidden';
+                }, 500);
+            }
+
+            // --- Close modal ---
+            function closeLetter() {
+                modal.classList.remove('visible');
+                document.body.style.overflow = '';
+                // After modal closes, reset envelope
+                setTimeout(() => {
+                    envelope.classList.remove('open');
+                }, 300);
+            }
+
+            // --- Click envelope to open ---
+            envelopeWrapper.addEventListener('click', openLetter);
+
+            // --- Close on X button ---
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeLetter();
+            });
+
+            // --- Close on overlay click ---
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeLetter();
+                }
+            });
+
+            // --- Close on ESC key ---
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('visible')) {
+                    closeLetter();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>

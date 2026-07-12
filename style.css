@@ -1,0 +1,320 @@
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fce4ec;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            overflow: auto;
+        }
+
+        /* ===== ENVELOPE WRAPPER ===== */
+        .envelope-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        /* ===== ENVELOPE ===== */
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background: #f8e0e6;
+            border-radius: 8px;
+            box-shadow: 0 8px 32px rgba(200, 100, 120, 0.25);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: visible;
+        }
+
+        /* Envelope flap (closed state) */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f8e0e6;
+            clip-path: polygon(0 0, 50% 45%, 100% 0);
+            border-radius: 8px 8px 0 0;
+            z-index: 3;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: top center;
+        }
+
+        /* Envelope body lines (decorative) */
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(180, 100, 120, 0.15);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        /* Envelope shine (subtle) */
+        .envelope .shine {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 40%;
+            height: 30%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Envelope inner shadow (depth) */
+        .envelope .inner-shadow {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(to top, rgba(180, 100, 120, 0.08), transparent);
+            border-radius: 0 0 8px 8px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Heart seal on envelope */
+        .envelope .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #d48192;
+            z-index: 4;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            text-shadow: 0 2px 8px rgba(200, 100, 120, 0.2);
+        }
+
+        /* ===== OPEN STATE ===== */
+        .envelope.open {
+            transform: translateY(-10px);
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg) translateY(-2px);
+            /* flap flips up */
+            background: #fce4ec;
+        }
+
+        .envelope.open .seal {
+            opacity: 0;
+        }
+
+        /* ===== LETTER MODAL ===== */
+       .letter-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        padding: 20px; /* ← ADD THIS – ensures space around modal */
+        }   
+
+        .letter-modal.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .letter-modal .letter-card {
+        background: #fffcfd;
+        border-radius: 24px;
+        max-width: 480px;
+        width: 100%;
+        max-height: 85vh;           /* ← ADD THIS – limits height */
+        overflow-y: auto;           /* ← ADD THIS – enables scrolling if needed */
+        padding: 2.5rem 2.5rem 2rem;
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.15);
+        transform: scale(0.9) translateY(30px);
+        transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        border: 1px solid rgba(200, 100, 120, 0.08);
+        margin: auto;
+    }
+
+        .letter-modal.visible .letter-card {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Decorative border */
+        .letter-modal .letter-card::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(200, 100, 120, 0.12);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .letter-modal .close-btn {
+        position: sticky;
+        top: 0;
+        float: right;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        color: #b09098;
+        cursor: pointer;
+        transition: color 0.2s;
+        z-index: 5;
+    }
+
+        .letter-modal .close-btn:hover {
+            color: #d48192;
+        }
+
+        /* Letter content */
+        .letter-modal .letter-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-modal .letter-content .date {
+            font-size: 0.85rem;
+            color: #c0a0a8;
+            text-align: right;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .letter-modal .letter-content .greeting {
+            font-size: 1.6rem;
+            color: #d48192;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .letter-modal .letter-content .greeting-sub {
+            font-size: 0.9rem;
+            color: #c0a0a8;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+
+        .letter-modal .letter-content .body {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #4a3a3e;
+            margin-bottom: 1.5rem;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .letter-modal .letter-content .body p {
+            margin-bottom: 0.8rem;
+        }
+
+        .letter-modal .letter-content .signature {
+            text-align: right;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        .letter-modal .letter-content .signature .name {
+            font-size: 1.3rem;
+            color: #d48192;
+            font-weight: 700;
+        }
+
+        .letter-modal .letter-content .signature .title {
+            font-size: 0.85rem;
+            color: #c0a0a8;
+        }
+
+        /* Decorative elements inside letter */
+        .letter-modal .letter-content .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #f0d0d8, #d48192, #f0d0d8);
+            margin: 1.2rem 0;
+            border-radius: 2px;
+        }
+
+        .letter-modal .letter-content .flower {
+            font-size: 1.2rem;
+            color: #d48192;
+            opacity: 0.4;
+            text-align: center;
+            margin-top: 0.5rem;
+            letter-spacing: 6px;
+        }
+
+        /* ===== LABEL BELOW ENVELOPE ===== */
+        .envelope-label {
+            font-size: 0.9rem;
+            color: #b09098;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+            font-family: 'Inter', sans-serif;
+            transition: color 0.3s ease;
+        }
+
+        .envelope-wrapper:hover .envelope-label {
+            color: #d48192;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .envelope {
+                width: 220px;
+                height: 145px;
+            }
+            .letter-modal .letter-card {
+                padding: 1.8rem 1.5rem 1.5rem;
+            }
+            .letter-modal .letter-content .greeting {
+                font-size: 1.3rem;
+            }
+            .letter-modal .letter-content .body {
+                font-size: 0.9rem;
+            }
+            .letter-modal .letter-content .signature .name {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .envelope {
+                width: 180px;
+                height: 120px;
+            }
+            .envelope .seal {
+                font-size: 1.5rem;
+            }
+            .letter-modal .letter-card {
+                padding: 1.2rem 1rem 1rem;
+            }
+        }
